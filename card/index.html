@@ -18,13 +18,14 @@
 :root{color-scheme:light;--edge:#b4bcc5;--bg:#eef0f2;--paper:#fff;--ink:#1d2733;--muted:#5b6672;--line:#d5dade;--band:#2b3542;--bandText:#f3f1ec;--bronze:#8a6a3a;--btn:#2b3542}
 *{box-sizing:border-box}
 body{margin:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.5}
-.wrap{max-width:440px;margin:max(10px,env(safe-area-inset-top,0px)) auto max(10px,env(safe-area-inset-bottom,0px));background:var(--paper);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;width:calc(100% - 20px);min-height:calc(100vh - 20px);min-height:calc(100dvh - 20px)}
+.wrap{max-width:440px;margin:max(10px,env(safe-area-inset-top,0px)) auto max(10px,env(safe-area-inset-bottom,0px));background:var(--paper);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;width:calc(100% - 20px);min-height:calc(100vh - 20px);min-height:calc(100dvh - 20px);display:flex;flex-direction:column}
 .top{background:var(--band);color:var(--bandText);padding:18px 16px 16px;text-align:center}
 .firm{display:flex;align-items:center;justify-content:center;gap:12px;font-family:"Noto Serif KR",serif;font-weight:700;font-size:clamp(1.45rem,7.4vw,1.9rem);letter-spacing:.1em;line-height:1.2;white-space:nowrap}
 .person{margin-top:14px;display:flex;align-items:baseline;justify-content:center;gap:10px;white-space:nowrap}
 .role{font-size:.95rem;opacity:.8}
 .name{font-family:"Noto Serif KR",serif;font-weight:700;font-size:1.25rem;letter-spacing:.02em;line-height:1.2}
-.btns{display:flex;flex-direction:column;gap:8px;padding:12px 10px}
+.btns{display:flex;flex-direction:column;gap:8px;padding:12px 10px;flex:1}
+.btns>.btn,.btns>.row,.btns>.ask{flex:1 1 auto}.btns>.row>*{height:100%}.ask{display:flex;flex-direction:column;justify-content:center}
 .btn{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--edge);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
