@@ -73,18 +73,10 @@ body{margin:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-lef
 .ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}
 .ask input{font:inherit;font-size:.86rem;padding:6px 10px;border-radius:10px;border:1.5px solid var(--edge);background:#fff;min-width:0}
 .ask .go{display:block;width:100%;margin-top:6px;font:inherit;font-size:.92rem;font-weight:500;padding:8px;border-radius:10px;border:0;background:var(--band);color:#fff;cursor:pointer}
-.ask .go:disabled{opacity:.4;cursor:default}
+.ask #ak-n{border:2px solid #d9a21b;background:#fff8e1}.ask #ak-n.need{animation:akblink 1s ease-in-out 3}@keyframes akblink{50%{box-shadow:0 0 0 4px rgba(217,162,27,.45)}}.ask .msg{min-height:1.1em;margin:4px 0 0;font-size:.78rem;color:#c0392b;text-align:center}
 .ask .note{margin:4px 0 0;font-size:.7rem;color:var(--muted);text-align:center}
 .hide{display:none}
-.pick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6px;margin-top:6px}
-.yes{display:flex;align-items:stretch;border-radius:10px;border:1.5px solid #5d9a7e;background:#cbe5d7;overflow:hidden}
-.yes .y{flex:1;font:inherit;font-size:.9rem;padding:8px 6px;border:0;background:transparent;color:#174a36;cursor:pointer}
-.yes .nm{display:flex;align-items:center;gap:4px;padding:0 8px;border-left:1.5px solid #5d9a7e;font-size:.78rem;color:#174a36;white-space:nowrap;cursor:pointer}
-.yes .nm input{margin:0;width:15px;height:15px;accent-color:#2f7a5f}
-.yes .nm.off{opacity:.55;cursor:default}
-.yes.on{background:#2f7a5f;border-color:#2f7a5f}.yes.on .y,.yes.on .nm{color:#fff}.yes.on .nm{border-left-color:#8cc3a9}
-.no{font:inherit;font-size:.9rem;padding:8px 6px;border-radius:10px;border:1.5px solid #e1e4e7;background:#f5f6f7;color:#8a939d;cursor:pointer;white-space:nowrap}
-.no.on{background:#b9c0c7;border-color:#b9c0c7;color:#fff}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.pick .y{font:inherit;font-size:.9rem;padding:8px 6px;border-radius:10px;border:1.5px solid #5d9a7e;background:#cbe5d7;color:#174a36;cursor:pointer}.pick .y.on{background:#2f7a5f;border-color:#2f7a5f;color:#fff}.no{font:inherit;font-size:.9rem;padding:8px 6px;border-radius:10px;border:1.5px solid #c9ced4;background:#e4e7eb;color:#55606b;cursor:pointer;white-space:nowrap}.no.on{background:#8a949e;border-color:#8a949e;color:#fff}
 .ask .in.send{display:flex;justify-content:center;gap:8px}.ask .in.send input{width:6.6rem;flex:none;text-align:center;padding:6px 4px}.ask .in.send .go{margin:0;width:6.6rem;flex:none;padding:6px 4px;white-space:nowrap}
 .seg.one{display:flex}
 .seg.one button{flex:1 1 auto;padding:6px 4px;white-space:nowrap;font-size:clamp(.72rem,3.3vw,.86rem)}
@@ -115,8 +107,8 @@ body{margin:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-lef
       <span><b>찾아오시는 길<span class="park">부속 유료 주차장</span></b><small><span class="zip">47511</span><span class="addr">부산 연제구 법원로 42, 대한빌딩 3층</span><span class="hint">① 길게 누르기: 복사, ② 짧게 누르기: 카카오맵 연결</span></small></span>
     </a>
     <section class="ask"><h2>사건 진행 문자 안내</h2>
-<div class="pick"><div class="yes" id="ak-yes"><button type="button" class="y" id="ak-y">받음</button><label class="nm" id="ak-nm"><input type="checkbox" id="ak-show">사건명 표시</label></div><button type="button" class="no" id="ak-no">받지 않음</button></div>
-<div class="in send"><input id="ak-n" placeholder="성함" autocomplete="name" maxlength="4"><button class="go" id="ak-go" type="button" disabled>답변 보내기</button></div></section>
+<div class="pick"><button type="button" class="y" id="ak-y">받음</button><button type="button" class="no" id="ak-no">받지 않음</button></div>
+<div class="in send"><input id="ak-n" placeholder="성함(필수)" autocomplete="name" maxlength="4"><button class="go" id="ak-go" type="button">답변 보내기</button></div><p class="msg" id="ak-msg" role="alert"></p></section>
   </nav>
   <div class="foot"><a class="cvo" href="https://lawfirmjangwon.github.io/#career">lawfirmjangwon.github.io</a></div>
 </div>
@@ -148,12 +140,16 @@ body{margin:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-lef
 </script>
 <script>
 (function(){
-var r=null,y=document.getElementById('ak-y'),no=document.getElementById('ak-no'),yes=document.getElementById('ak-yes'),sh=document.getElementById('ak-show'),nm=document.getElementById('ak-nm'),go=document.getElementById('ak-go'),n=document.getElementById('ak-n');
-function upd(){yes.classList.toggle('on',r==='y');no.classList.toggle('on',r==='n');nm.classList.toggle('off',r!=='y');sh.disabled=r!=='y';if(r!=='y')sh.checked=false;go.disabled=!(r&&n.value.trim())}
-y.addEventListener('click',function(){r='y';upd()});no.addEventListener('click',function(){r='n';upd()});
-sh.addEventListener('change',upd);n.addEventListener('input',upd);upd();
+var r=null,y=document.getElementById('ak-y'),no=document.getElementById('ak-no'),go=document.getElementById('ak-go'),n=document.getElementById('ak-n'),msg=document.getElementById('ak-msg');
+function upd(){y.classList.toggle('on',r==='y');no.classList.toggle('on',r==='n');msg.textContent=''}
+function need(){n.classList.remove('need');void n.offsetWidth;n.classList.add('need');n.focus()}
+function pick(v){r=v;upd();if(!n.value.trim())need()}
+y.addEventListener('click',function(){pick('y')});no.addEventListener('click',function(){pick('n')});
+n.addEventListener('input',function(){msg.textContent=''});upd();
 go.addEventListener('click',function(){
- var ans=r==='n'?'문자 안내를 받지 않음':(sh.checked?'문자 안내를 받음 · 사건명 표시':'문자 안내를 받음 · 사건명 표시 안 함');
+ if(!r){msg.textContent='받음 또는 받지 않음을 골라 주세요.';return}
+ if(!n.value.trim()){msg.textContent='성함을 입력해 주세요.';need();return}
+ var ans=r==='n'?'문자 안내를 받지 않음':'문자 안내를 받음';
  var body='성함: '+n.value.trim()+'\n답변: '+ans+'\n';
  location.href='mailto:jangwon@lawfirmjangwon.com?subject='+encodeURIComponent('사건 진행 문자 안내 답변 ('+n.value.trim()+')')+'&body='+encodeURIComponent(body)});
 })();
